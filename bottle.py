@@ -3377,15 +3377,12 @@ class _MultipartPart(object):
             raise MultipartError("Size of body exceeds Content-Length header.")
 
         if self.size > self.memfile_limit and isinstance(self.file, BytesIO):
-            self.file, old = NamedTemporaryFile(mode="w+b"), self.file
             old.seek(0)
 
             copied, maxcopy, chunksize = 0, self.size, self.buffer_size
-            read, write = old.read, self.file.write
             while copied < maxcopy:
                 chunk = read(min(chunksize, maxcopy - copied))
                 write(chunk)
-                copied += len(chunk)
 
     def finish_header(self):
         self.file = BytesIO()
