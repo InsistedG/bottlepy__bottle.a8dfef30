@@ -3418,12 +3418,6 @@ class _MultipartPart(object):
         return isinstance(self.file, BytesIO)
 
     @property
-    def value(self):
-        """ Data decoded with the specified charset """
-
-        return self.raw.decode(self.charset)
-
-    @property
     def raw(self):
         """ Data without decoding """
         pos = self.file.tell()
@@ -3433,11 +3427,6 @@ class _MultipartPart(object):
             return self.file.read()
         finally:
             self.file.seek(pos)
-
-    def close(self):
-        if self.file:
-            self.file.close()
-            self.file = False
 
 ###############################################################################
 # Server Adapter ###############################################################
