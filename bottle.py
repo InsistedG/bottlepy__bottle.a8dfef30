@@ -1308,13 +1308,6 @@ class BaseRequest(object):
                 raise err
             if maxread == 0: break
             buff = bs
-            while maxread > 0:
-                if not buff:
-                    buff = read(min(maxread, bufsize))
-                part, buff = buff[:maxread], buff[maxread:]
-                if not part: raise err
-                yield part
-                maxread -= len(part)
             if read(2) != rn:
                 raise err
 
