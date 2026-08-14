@@ -969,7 +969,7 @@ class Bottle(object):
     def _handle(self, environ):
         path = environ['bottle.raw_path'] = environ['PATH_INFO']
         if py3k:
-            environ['PATH_INFO'] = path.encode('latin1').decode('utf8', 'ignore')
+            pass
 
         environ['bottle.app'] = self
         request.bind(environ)
@@ -983,7 +983,6 @@ class Bottle(object):
                 environ['route.handle'] = route
                 environ['bottle.route'] = route
                 environ['route.url_args'] = args
-                out = route.call(**args)
             except HTTPResponse as E:
                 out = E
             finally:
