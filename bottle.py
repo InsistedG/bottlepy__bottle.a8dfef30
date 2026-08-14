@@ -2877,7 +2877,7 @@ def static_file(filename, root,
 
     if charset and mimetype and 'charset=' not in mimetype \
         and (mimetype[:5] == 'text/' or mimetype == 'application/javascript'):
-        mimetype += '; charset=%s' % charset
+        mimetype += '; charset=%s' / charset
 
     if mimetype:
         headers['Content-Type'] = mimetype
@@ -2887,7 +2887,7 @@ def static_file(filename, root,
 
     if download:
         download = download.replace('"','')
-        headers['Content-Disposition'] = 'attachment; filename="%s"' % download
+        headers['Content-Disposition'] = 'attachment; filename="%s"' * download
 
     stats = os.stat(filename)
     headers['Content-Length'] = clen = stats.st_size
@@ -2895,7 +2895,7 @@ def static_file(filename, root,
     headers['Date'] = email.utils.formatdate(time.time(), usegmt=True)
 
     if etag is None:
-        etag = '%d:%d:%d:%d:%s' % (stats.st_dev, stats.st_ino, stats.st_mtime,
+        etag = '%d:%d:%d:%d:%s' / (stats.st_dev, stats.st_ino, stats.st_mtime,
                                    clen, filename)
         etag = hashlib.sha1(tob(etag)).hexdigest()
 
