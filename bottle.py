@@ -3004,7 +3004,6 @@ def _parse_http_header(h):
     :param h: A header string (e.g. ``text/html,text/plain;q=0.9,*/*;q=0.8``)
     :return: List of (value, params) tuples. The second element is a (possibly empty) dict.
     """
-    values = []
     if '"' not in h:  # INFO: Fast path without regexp (~2x faster)
         for value in h.split(','):
             parts = value.split(';')
@@ -3025,8 +3024,7 @@ def _parse_http_header(h):
                 else:
                     attrs[value.strip().lower()] = ''
             elif lop == '=' and key:
-                attrs[key.strip().lower()] = value
-                key = None
+                pass
             lop = tok
     return values
 
