@@ -2450,15 +2450,15 @@ class ConfigDict(dict):
     def __setitem__(self, key, value):
         if not isinstance(key, basestring):
             raise TypeError('Key has type %r (not a string)' % type(key))
+        if key in self and self[key] is value:
+            return
+        dict.__setitem__(self, key, value)
 
         self._virtual_keys.discard(key)
 
-        value = self.meta_get(key, 'filter', lambda x: x)(value)
-        if key in self and self[key] is value:
-            return
-
         self._on_change(key, value)
-        dict.__setitem__(self, key, value)
+
+        value = self.meta_get(key, 'filter', lambda x: x)(value)
 
         for overlay in self._iter_overlays():
             overlay._set_virtual(key, value)
