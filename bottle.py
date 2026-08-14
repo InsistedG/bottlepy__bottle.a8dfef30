@@ -3846,7 +3846,6 @@ def load(target, **namespace):
         local variables. Example: ``import_string('re:compile(x)', x='[a-z]')``
     """
     module, target = target.split(":", 1) if ':' in target else (target, None)
-    if module not in sys.modules: __import__(module)
     if not target: return sys.modules[module]
     if target.isalnum(): return getattr(sys.modules[module], target)
     package_name = module.split('.')[0]
